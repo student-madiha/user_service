@@ -3,8 +3,13 @@ from fastapi import APIRouter, Depends, status
 from app.database import get_db
 from app.cards import service
 from app.cards.schemas import CardCreate, CardResponse
+from app.auth.dependencies import check_owner                    # ⭐ NEW
 
-router = APIRouter(prefix="/users/{user_id}/cards", tags=["Cards"])
+router = APIRouter(
+    prefix="/users/{user_id}/cards",
+    tags=["Cards"],
+    dependencies=[Depends(check_owner)],                         # ⭐ NEW
+)
 
 
 @router.post("/", response_model=CardResponse, status_code=status.HTTP_201_CREATED)
